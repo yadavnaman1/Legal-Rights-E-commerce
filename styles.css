@@ -261,6 +261,9 @@ a {
 .brand-logo {
   width: 48px;
   height: 48px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
   border-radius: 50%;
   box-shadow: var(--shadow-sm);
 }
@@ -590,7 +593,7 @@ a {
   display: flex;
   align-items: flex-start;
   box-shadow: var(--shadow-md);
-  background: #1a161b;
+  background: radial-gradient(circle at 75% 80%, #4b2322 0%, #1d1c21 52%, #0d2317 100%);
 }
 
 .hero-bg-img {
@@ -766,8 +769,11 @@ a {
 }
 
 .book-cover-photo {
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   transition: transform 0.3s ease;
 }
@@ -2185,6 +2191,35 @@ a {
 }
 
 @media (max-width: 720px) {
+  /* Prevent iOS Safari auto-zoom on form fields & improve touch responsiveness */
+  input[type="text"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  button,
+  a,
+  .pill-btn {
+    touch-action: manipulation;
+  }
+
+  .mobile-drawer,
+  .side-panel {
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
   .announcement-inner {
     justify-content: center;
     text-align: center;
@@ -2193,23 +2228,70 @@ a {
   .announcement-text {
     justify-content: center;
     gap: 4px 10px;
+    font-size: 0.74rem;
   }
 
   .announcement-divider {
     display: none;
   }
 
+  .section {
+    padding: 34px 0;
+  }
+
+  .hero-section {
+    padding-top: 14px;
+  }
+
   .hero-banner {
-    min-height: 360px;
+    min-height: 330px;
   }
 
   .hero-content {
-    padding: 26px 20px 100px;
+    padding: 24px 18px 86px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .hero-metrics {
+    gap: 14px 18px;
+  }
+
+  /* Single-row horizontal swipe for category filter pills on mobile */
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 14px;
   }
 
   .books-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 11px;
+  }
+
+  .book-card-actions .btn {
+    min-height: 38px;
   }
 
   .categories-grid {
@@ -2244,15 +2326,50 @@ a {
   .catalog-search-wrap input,
   .catalog-controls select {
     width: 100%;
+    min-width: 0;
   }
 
   .ig-profile-banner {
-    padding: 20px 18px;
+    padding: 20px 16px;
   }
 
   .ig-profile-left {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .ig-profile-actions {
+    width: 100%;
+  }
+
+  .ig-profile-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .floating-whatsapp {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .scroll-top-btn {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .pm-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pm-actions-row .qty-stepper {
+    align-self: flex-start;
+  }
+
+  .pm-actions-row .btn {
+    width: 100%;
+    min-height: 44px;
   }
 }
 

@@ -131,6 +131,7 @@
     renderRightsList();
     renderOrdersTable(ordersArr);
     renderInquiriesList();
+    if (S.applyImageFallbacks) S.applyImageFallbacks();
   }
 
   function renderDashboard(totalBooks, inBooksCount, outBooks, ordersArr) {
@@ -228,7 +229,7 @@
         <tr>
           <td>
             <div class="book-cell">
-              <img src="${esc(b.coverImage)}" alt="" class="book-thumb" onerror="this.src='assets/logo-legal-rights.svg'" />
+              <img src="${esc(b.coverImage)}" data-fallback-src="${esc(b.remoteCoverImage || "")}" data-book-title="${esc(b.title)}" alt="" class="book-thumb" loading="eager" />
               <div>
                 <strong>${esc(b.title)}</strong>
                 <span>${esc(b.publisher || "")} · ${esc(b.author || "")}</span>
@@ -754,6 +755,7 @@
   async function init() {
     await S.ensureDefaultAuth();
     bindEvents();
+    if (S.applyImageFallbacks) S.applyImageFallbacks();
     const session = S.getSession();
     if (session && session.username) {
       showAppForSession(session);

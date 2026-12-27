@@ -54,16 +54,68 @@
     };
   }
 
+  const LOGO_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><circle cx="120" cy="120" r="115" fill="#0d2317" stroke="#cfd6d9" stroke-width="5"/><g fill="#f2f4f5" stroke="#f2f4f5"><circle cx="120" cy="68" r="5"/><rect x="117" y="72" width="6" height="82" rx="2"/><rect x="96" y="152" width="48" height="7" rx="3"/><path d="M72 90 Q120 78 168 90" fill="none" stroke-width="5" stroke-linecap="round"/><line x1="72" y1="90" x2="55" y2="128" stroke-width="2"/><line x1="72" y1="90" x2="89" y2="128" stroke-width="2"/><path d="M53 128 Q72 142 91 128 Z" stroke="none"/><line x1="168" y1="90" x2="151" y2="128" stroke-width="2"/><line x1="168" y1="90" x2="185" y2="128" stroke-width="2"/><path d="M149 128 Q168 142 187 128 Z" stroke="none"/></g><text x="120" y="48" text-anchor="middle" fill="#f4f7f5" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="28">Legal</text><text x="120" y="198" text-anchor="middle" fill="#f4f7f5" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="28">Rights</text></svg>`;
+  const LOGO_DATA_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_FALLBACK_SVG);
+
+  function makeBookPlaceholderUri(title) {
+    const clean = String(title || "Law Book").slice(0, 48).replace(/[<>&"']/g, "");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400"><rect width="300" height="400" rx="10" fill="#143426"/><rect width="16" height="400" fill="#0b1f16"/><rect x="34" y="34" width="236" height="332" rx="6" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.65"/><text x="152" y="110" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="14" font-weight="700">LEGAL RIGHTS</text><text x="152" y="195" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="600">${clean.slice(0, 24)}</text><text x="152" y="220" text-anchor="middle" fill="#d8e3dc" font-family="Arial, sans-serif" font-size="14">${clean.slice(24, 48)}</text><text x="152" y="330" text-anchor="middle" fill="#9be8de" font-family="Arial, sans-serif" font-size="12">@legalrights__</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function applyImageFallbacks() {
+    document.querySelectorAll('img').forEach((img) => {
+      if (img.dataset.fallbackBound === "1") return;
+      img.dataset.fallbackBound = "1";
+      const handleError = () => {
+        const src = img.getAttribute("src") || "";
+        const remote = img.dataset.fallbackSrc || "";
+        if (src.includes("hero-books.jpg")) {
+          img.style.display = "none";
+          return;
+        }
+        if (src.includes("logo-legal-rights.svg") && img.dataset.step !== "logo") {
+          img.dataset.step = "logo";
+          img.src = LOGO_DATA_URI;
+          return;
+        }
+        if (remote && src !== remote && img.dataset.step !== "remote") {
+          img.dataset.step = "remote";
+          img.src = remote;
+          return;
+        }
+        if (img.dataset.step !== "placeholder") {
+          img.dataset.step = "placeholder";
+          img.src = makeBookPlaceholderUri(img.dataset.bookTitle || img.alt || "Legal Rights");
+        }
+      };
+      img.addEventListener("error", handleError);
+      // If image already failed before listener attached
+      if (img.complete && img.naturalWidth === 0) {
+        handleError();
+      }
+    });
+  }
+
   function loadStoreData() {
     const defaults = getDefaultStoreData();
     const saved = safeParse(localStorage.getItem(STORE_KEY), null);
     if (!saved || typeof saved !== "object") {
       return defaults;
     }
+    const defaultMap = new Map(defaults.books.map((b) => [b.id, b]));
+    const mergedBooks = Array.isArray(saved.books)
+      ? saved.books.map((b) => {
+          const def = defaultMap.get(b.id);
+          return def && !b.remoteCoverImage && def.remoteCoverImage
+            ? { ...b, remoteCoverImage: def.remoteCoverImage }
+            : b;
+        })
+      : defaults.books;
     return {
       brand: { ...defaults.brand, ...(saved.brand || {}) },
       categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : defaults.categories,
-      books: Array.isArray(saved.books) ? saved.books : defaults.books,
+      books: mergedBooks,
       legalTopics: Array.isArray(saved.legalTopics) ? saved.legalTopics : defaults.legalTopics,
       reviews: Array.isArray(saved.reviews) && saved.reviews.length ? saved.reviews : defaults.reviews,
       updatedAt: saved.updatedAt || defaults.updatedAt
@@ -216,6 +268,9 @@
 
   window.LRStore = {
     KEYS: { STORE_KEY, AUTH_KEY, SESSION_KEY, INQUIRIES_KEY, ORDERS_KEY },
+    LOGO_DATA_URI,
+    makeBookPlaceholderUri,
+    applyImageFallbacks,
     getDefaultStoreData,
     loadStoreData,
     saveStoreData,

@@ -148,7 +148,7 @@
 
   function renderBookCoverMarkup(book) {
     return `
-      <img src="${escapeHtml(book.coverImage)}" alt="${escapeHtml(book.title)}" class="book-cover-photo" loading="lazy" />
+      <img src="${escapeHtml(book.coverImage)}" data-fallback-src="${escapeHtml(book.remoteCoverImage || "")}" data-book-title="${escapeHtml(book.title)}" alt="${escapeHtml(book.title)}" class="book-cover-photo" loading="eager" decoding="async" />
     `;
   }
 
@@ -217,6 +217,7 @@
       const arrivals = BOOKS.filter((b) => b.isNew).slice(0, 4);
       newEl.innerHTML = arrivals.map(renderBookCard).join("");
     }
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
   }
 
   function getFilteredCatalogBooks() {
@@ -262,6 +263,7 @@
       if (empty) empty.hidden = true;
       grid.innerHTML = items.map(renderBookCard).join("");
     }
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
 
     document.querySelectorAll("#categoryFilterPills .pill-btn").forEach((pill) => {
       const isMatch = pill.dataset.category === state.category;
@@ -410,7 +412,7 @@
             if (!book) return "";
             return `
               <div class="cart-item">
-                <img src="${escapeHtml(book.coverImage)}" alt="${escapeHtml(book.title)}" class="cart-mini-photo" />
+                <img src="${escapeHtml(book.coverImage)}" data-fallback-src="${escapeHtml(book.remoteCoverImage || "")}" data-book-title="${escapeHtml(book.title)}" alt="${escapeHtml(book.title)}" class="cart-mini-photo" loading="eager" />
                 <div>
                   <h4 class="cart-item-title">${escapeHtml(book.title)}</h4>
                   <div class="cart-item-price">${formatINR(book.price)}</div>
@@ -443,6 +445,7 @@
     }
     if (shipVal) shipVal.textContent = shipping === 0 ? "FREE" : formatINR(shipping);
     if (grandEl) grandEl.textContent = formatINR(grandTotal);
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
   }
 
   function updateWishlistUI() {
@@ -464,7 +467,7 @@
         if (!book) return "";
         return `
           <div class="cart-item">
-            <img src="${escapeHtml(book.coverImage)}" alt="${escapeHtml(book.title)}" class="cart-mini-photo" />
+            <img src="${escapeHtml(book.coverImage)}" data-fallback-src="${escapeHtml(book.remoteCoverImage || "")}" data-book-title="${escapeHtml(book.title)}" alt="${escapeHtml(book.title)}" class="cart-mini-photo" loading="eager" />
             <div>
               <h4 class="cart-item-title">${escapeHtml(book.title)}</h4>
               <div class="cart-item-price">${formatINR(book.price)}</div>
@@ -551,6 +554,7 @@
     `;
 
     backdrop.hidden = false;
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
 
     const qtySpan = document.getElementById("pmQtyVal");
     const pmWaLink = document.getElementById("pmWaOrder");
@@ -628,6 +632,7 @@
       </div>
     `;
     backdrop.hidden = false;
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
 
     if (recBook) {
       document.getElementById("rmViewBook")?.addEventListener("click", () => {
@@ -691,6 +696,7 @@
     `;
 
     backdrop.hidden = false;
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
 
     document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -775,6 +781,7 @@
     const result = document.getElementById("trackOrderResult");
     if (!backdrop) return;
     backdrop.hidden = false;
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
     if (input) input.value = prefillId;
     if (result && prefillId) {
       renderOrderTracking(prefillId);
@@ -1100,6 +1107,7 @@
     updateCartUI();
     updateWishlistUI();
     bindEvents();
+    if (window.LRStore?.applyImageFallbacks) window.LRStore.applyImageFallbacks();
   }
 
   document.addEventListener("DOMContentLoaded", init);
