@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Rights — Online Law Books Store &amp; Legal Awareness Hub (@legalrights__)</title>
+  <meta name="description" content="Official Legal Rights (@legalrights__) book store & legal awareness platform. Shop Bare Acts, AIBE combos, Judiciary Exam guides, Student Textbooks, Professional & Taxation law books. Free shipping over ₹750." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-legal-rights.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar (Inspired by MyLawBooks.in) -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <span>WhatsApp Support: <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">+91 6398506775</a> · <strong>@legalrights__</strong></span>
+        <span class="announcement-divider" aria-hidden="true">|</span>
+        <span class="announcement-shipping">FREE SHIPPING ON ORDERS OVER ₹750</span>
+      </p>
+      <a href="https://chat.whatsapp.com/E1L9cvkfmdSECOyNoRUShO?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="announcement-cta">
+        Join WhatsApp Group ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Mobile Hamburger Trigger -->
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-link" aria-label="Legal Rights Home">
+        <img src="assets/logo-legal-rights.svg" alt="Legal Rights Emblem Logo" class="brand-logo" width="48" height="48" />
+        <span class="brand-text">
+          <span class="brand-name">Legal Rights</span>
+          <span class="brand-sub">@legalrights__</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <div class="nav-dropdown">
+          <a href="#catalog" class="nav-link dropdown-trigger" aria-haspopup="true">
+            Books
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item" data-category-jump="bare-acts">Bare Acts</button>
+            <button type="button" class="dropdown-item" data-category-jump="student-textbooks">Student Text Books</button>
+            <button type="button" class="dropdown-item" data-category-jump="professional-books">Professional Books</button>
+            <button type="button" class="dropdown-item" data-category-jump="taxation-books">Professional Taxation Books</button>
+            <button type="button" class="dropdown-item" data-category-jump="judiciary-entrance">Judicial Services / Entrance Exam</button>
+          </div>
+        </div>
+        <a href="#legal-rights" class="nav-link">Legal Rights</a>
+        <button type="button" class="nav-link nav-btn" id="openTrackOrderNav">Track Order</button>
+        <a href="#consultancy" class="nav-link">Consultancy</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only-btn" id="searchToggleBtn" aria-label="Search books" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="count-badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="count-badge" id="cartBadge">0</span>
+        </button>
+
+        <a href="admin.html" class="header-admin-btn" id="headerAdminLoginBtn" aria-label="Admin Login" title="Admin Login">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span class="header-admin-label">Admin</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="header-search-bar" id="headerSearchBar" hidden>
+      <div class="container header-search-inner">
+        <form id="headerSearchForm" class="search-form" role="search">
+          <input type="search" id="headerSearchInput" placeholder="Search Bare Acts, BNS/BNSS, AIBE 22, Judiciary guides, Taxation..." aria-label="Search law books" />
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+        <button type="button" class="icon-btn" id="closeHeaderSearch" aria-label="Close search bar">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Matches MyLawBooks.in mobile UX) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <form id="mobileSearchForm" class="mobile-search-form" role="search">
+        <input type="search" id="mobileSearchInput" placeholder="Search products..." aria-label="Search products" />
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn mobile-drawer-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="mobile-drawer-nav">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <div class="mobile-accordion">
+        <button type="button" class="mobile-accordion-btn" id="mobileBooksToggle" aria-expanded="true">
+          <span>Books</span>
+          <span class="accordion-arrow">⌃</span>
+        </button>
+        <div class="mobile-accordion-panel" id="mobileBooksPanel">
+          <button type="button" class="mobile-sub-link" data-category-jump="bare-acts">Bare Acts</button>
+          <button type="button" class="mobile-sub-link" data-category-jump="student-textbooks">Student Text Books</button>
+          <button type="button" class="mobile-sub-link" data-category-jump="professional-books">Professional Books</button>
+          <button type="button" class="mobile-sub-link" data-category-jump="taxation-books">Professional Taxation Books</button>
+          <button type="button" class="mobile-sub-link" data-category-jump="judiciary-entrance">Judicial Services / Entrance Exam</button>
+        </div>
+      </div>
+      <a href="#legal-rights" class="mobile-nav-link">Legal Rights &amp; Guides</a>
+      <button type="button" class="mobile-nav-link mobile-nav-btn" id="openTrackOrderMobile">Track Order</button>
+      <a href="#consultancy" class="mobile-nav-link">Consultancy &amp; About</a>
+      <a href="#contact" class="mobile-nav-link">Contact Us</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <div class="mobile-brand-pill">
+        <img src="assets/logo-legal-rights.svg" alt="" width="34" height="34" />
+        <div>
+          <strong>@legalrights__</strong>
+          <span>122K+ Judiciary &amp; Legal Community</span>
+        </div>
+      </div>
+      <div class="mobile-social-links">
+        <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Instagram</a>
+        <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Chat</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-banner">
+          <img src="assets/hero-books.jpg" alt="Stacked colorful hardcover law books with an open volume in golden studio lighting" class="hero-bg-img" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">
+              <img src="assets/logo-legal-rights.svg" alt="" width="22" height="22" />
+              Official Store &amp; Legal Awareness · @legalrights__
+            </span>
+            <h1 class="hero-title">Welcome To Legal Rights</h1>
+            <p class="hero-subtitle">Leading Online Law Books Store &amp; Know Your Rights Hub — Curated for Judiciary Aspirants, Law Students &amp; Corporate Professionals</p>
+            <div class="hero-cta-group">
+              <a href="#catalog" class="btn btn-primary btn-lg">Shop Law Books</a>
+              <a href="#legal-rights" class="btn btn-light btn-lg">Explore Legal Rights</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <strong>122K+</strong>
+                <span>Instagram Community</span>
+              </div>
+              <div class="hero-metric">
+                <strong>6,011+</strong>
+                <span>Legal Rights Posts</span>
+              </div>
+              <div class="hero-metric">
+                <strong>Up to 60%</strong>
+                <span>Bare Acts &amp; Combos Off</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="section-divider" />
+      </div>
+    </section>
+
+    <!-- Featured Products Section (Inspired by MyLawBooks.in) -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">FEATURED PRODUCTS</h2>
+          <a href="#catalog" class="btn btn-primary btn-sm section-view-all" id="featuredViewAll">View All</a>
+        </div>
+        <div class="books-grid" id="featuredBooksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Shop By Categories Section (Inspired by MyLawBooks.in 5-Category Circular Layout) -->
+    <section class="section section-alt" id="categories">
+      <div class="container">
+        <h2 class="section-title centered">SHOP BY CATEGORIES</h2>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Book Catalog (Inspired by MyLawBooks.in/books/) -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-title">ALL LAW BOOKS &amp; BARE ACTS</h2>
+            <p class="section-lead" id="catalogResultCount">Showing all 12 curated editions</p>
+          </div>
+          <div class="catalog-controls">
+            <div class="catalog-search-wrap">
+              <input type="search" id="catalogSearchInput" placeholder="Search title, BNS, AIBE, author..." aria-label="Filter catalog books" />
+            </div>
+            <select id="catalogSortSelect" aria-label="Sort books">
+              <option value="popular">Sort by popularity</option>
+              <option value="latest">Sort by latest (2026)</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="discount">Biggest discount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryFilterPills" role="tablist" aria-label="Filter by book category">
+          <button type="button" class="pill-btn active" data-category="all" role="tab" aria-selected="true">All Books</button>
+          <button type="button" class="pill-btn" data-category="bare-acts" role="tab" aria-selected="false">Bare Acts</button>
+          <button type="button" class="pill-btn" data-category="student-textbooks" role="tab" aria-selected="false">Student Textbooks</button>
+          <button type="button" class="pill-btn" data-category="professional-books" role="tab" aria-selected="false">Professional Books</button>
+          <button type="button" class="pill-btn" data-category="taxation-books" role="tab" aria-selected="false">Taxation Books</button>
+          <button type="button" class="pill-btn" data-category="judiciary-entrance" role="tab" aria-selected="false">Judiciary / Entrance</button>
+        </div>
+
+        <div class="books-grid" id="catalogBooksGrid"></div>
+        <div class="empty-state" id="catalogEmptyState" hidden>
+          <p>No books matched your filter. Try clearing the search or choosing another category.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="resetCatalogFilters">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section section-alt" id="new-arrivals">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">NEW ARRIVAL (2026 EDITIONS)</h2>
+          <button type="button" class="btn btn-primary btn-sm section-view-all" id="newArrivalsViewAll">View All Latest</button>
+        </div>
+        <div class="books-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Legal Rights & Awareness Hub (Fetched from @legalrights__ Instagram) -->
+    <section class="section legal-rights-section" id="legal-rights">
+      <div class="container">
+        <div class="ig-profile-banner">
+          <div class="ig-profile-left">
+            <div class="ig-avatar-ring">
+              <img src="assets/logo-legal-rights.svg" alt="Legal Rights (@legalrights__) Official Emblem" width="84" height="84" />
+            </div>
+            <div class="ig-profile-meta">
+              <div class="ig-handle-row">
+                <span class="ig-handle">@legalrights__</span>
+                <span class="ig-badge">Law_icon_our_rights</span>
+              </div>
+              <p class="ig-stats"><strong>122K+</strong> followers · <strong>6,011</strong> posts</p>
+              <p class="ig-bio">Judiciary Aspirants · Consultancy 👩‍⚖️ Corporate sector 👨‍⚖️ · Paid Promotion &amp; Collaboration</p>
+            </div>
+          </div>
+          <div class="ig-profile-actions">
+            <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">
+              Follow on Instagram
+            </a>
+            <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              WhatsApp Contact
+            </a>
+            <a href="https://chat.whatsapp.com/E1L9cvkfmdSECOyNoRUShO?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+              WhatsApp Group
+            </a>
+          </div>
+        </div>
+
+        <div class="section-header-row rights-header">
+          <div>
+            <h2 class="section-title">KNOW YOUR LEGAL RIGHTS</h2>
+            <p class="section-lead">Key legal awareness briefs &amp; statutory insights featured on <strong>@legalrights__</strong></p>
+          </div>
+          <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View Reels on Instagram ↗</a>
+        </div>
+
+        <div class="rights-grid" id="legalRightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews & Value Proposition Strip (Inspired by MyLawBooks.in) -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">READER &amp; COMMUNITY REVIEWS</h2>
+            <p class="section-lead">Rated <strong>4.9 / 5</strong> by Judiciary Aspirants, Advocates &amp; Law Students</p>
+          </div>
+          <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join 122K+ Readers</a>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <!-- 3-Column Trust Strip -->
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <h3>Free Shipping</h3>
+            <p>On all orders over ₹750 across India</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Trustworthy</h3>
+            <p>100% Genuine &amp; Latest Amended Law Books</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </div>
+            <h3>Great Discounts</h3>
+            <p>Save up to 60% on Bare Act &amp; Exam Combos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultancy & Contact Section (Populated from @legalrights__ profile) -->
+    <section class="section" id="consultancy">
+      <div class="container" id="contact">
+        <h2 class="section-title centered">CONSULTANCY, COLLABORATIONS &amp; CONTACT</h2>
+        <p class="section-lead centered-lead">Connect directly with <strong>Legal Rights (@legalrights__)</strong> for Judiciary Aspirant guidance, Corporate Consultancy, Bulk Book Orders, or Paid Promotions.</p>
+
+        <div class="contact-layout">
+          <div class="contact-info-card">
+            <div class="contact-brand-head">
+              <img src="assets/logo-legal-rights.svg" alt="Legal Rights Logo" width="56" height="56" />
+              <div>
+                <h3>Law_icon_our_rights</h3>
+                <span>@legalrights__ · 122K+ Followers</span>
+              </div>
+            </div>
+
+            <ul class="contact-details-list">
+              <li>
+                <strong>WhatsApp Direct Support &amp; Book Orders:</strong>
+                <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer">https://wa.me/916398506775 (+91 6398506775) ↗</a>
+                <small>Direct WhatsApp contact for book orders, tracking &amp; consultancy inquiries</small>
+              </li>
+              <li>
+                <strong>Instagram DM (Primary Social):</strong>
+                <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer">instagram.com/legalrights__</a>
+                <small>DM for Paid Promotion, Collaborations &amp; Consultancy</small>
+              </li>
+              <li>
+                <strong>WhatsApp Community Group:</strong>
+                <a href="https://chat.whatsapp.com/E1L9cvkfmdSECOyNoRUShO?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Join Official Legal Rights WhatsApp Group ↗</a>
+                <small>Daily updates, Bare Act notes &amp; judiciary alerts</small>
+              </li>
+              <li>
+                <strong>Threads Profile:</strong>
+                <a href="https://www.threads.net/@legalrights__" target="_blank" rel="noopener noreferrer">@legalrights__ on Threads</a>
+              </li>
+              <li>
+                <strong>Core Services (From Official Bio):</strong>
+                <div class="service-tags">
+                  <span>Judiciary Aspirants</span>
+                  <span>Legal Consultancy</span>
+                  <span>Corporate Sector</span>
+                  <span>Paid Promotion &amp; Collab</span>
+                </div>
+              </li>
+            </ul>
+
+            <p class="contact-note">
+              Reach us directly on WhatsApp at <strong>+91 6398506775</strong>, via Instagram DM on <strong>@legalrights__</strong>, or inside the official WhatsApp community group.
+            </p>
+          </div>
+
+          <form class="contact-form-card" id="contactInquiryForm">
+            <h3>Send an Inquiry / Consultancy Request</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inqName">Full Name</label>
+                <input type="text" id="inqName" required placeholder="e.g. Ananya Verma" />
+              </div>
+              <div class="form-group">
+                <label for="inqHandle">Instagram Handle / WhatsApp No.</label>
+                <input type="text" id="inqHandle" required placeholder="e.g. @ananya_law or +91..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inqTopic">Inquiry Type</label>
+              <select id="inqTopic">
+                <option value="Book Order / Bulk Bare Acts">Book Order / Bulk Bare Acts</option>
+                <option value="Judiciary Aspirants Guidance">Judiciary Aspirants Guidance</option>
+                <option value="Corporate Sector Consultancy">Corporate Sector Consultancy</option>
+                <option value="Paid Promotion & Collaboration">Paid Promotion &amp; Collaboration</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inqMessage">Message</label>
+              <textarea id="inqMessage" rows="4" required placeholder="Tell us which law books you need, exam target, or consultancy/collaboration details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Submit Inquiry</button>
+            <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" style="margin-top:10px;">
+              Message Directly on WhatsApp (+91 6398506775) ↗
+            </a>
+            <div class="form-feedback" id="contactFormFeedback" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Light Grey 4-Column Layout Inspired by MyLawBooks.in) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-head">
+            <img src="assets/logo-legal-rights.svg" alt="Legal Rights Logo" width="44" height="44" />
+            <div>
+              <strong>Legal Rights</strong>
+              <span>@legalrights__</span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            Trusted law books storefront and legal awareness platform for Judiciary Aspirants, Law Students, Advocates, and the Corporate Sector.<br />
+            WhatsApp Support: <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600;">+91 6398506775</a>
+          </p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/legalrights__/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @legalrights__">IG</a>
+            <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +91 6398506775">WA</a>
+            <a href="https://www.threads.net/@legalrights__" target="_blank" rel="noopener noreferrer" aria-label="Threads @legalrights__">TH</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#catalog">Books Store</a></li>
+            <li><a href="#legal-rights">Know Your Rights</a></li>
+            <li><a href="#consultancy">Consultancy</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="footerCartBtn">Shopping Cart</button></li>
+            <li><button type="button" class="footer-link-btn" id="footerWishlistBtn">My Wishlist</button></li>
+            <li><button type="button" class="footer-link-btn" id="footerTrackBtn">Track Order</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="bare-acts">AIBE Bare Acts</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories &amp; Info</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-category-jump="student-textbooks">Student Textbooks</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="professional-books">Professional Books</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="taxation-books">Taxation Books</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="judiciary-entrance">Judiciary Exams</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 · <strong>Legal Rights (@legalrights__)</strong> · All Rights Reserved</p>
+        <p class="footer-ship-note">Free Shipping on Orders Over ₹750 · Genuine Law Books · <a href="admin.html" style="text-decoration:underline; color:var(--teal);">Admin Login</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Chat Button (Bottom-Left) -->
+  <a href="https://wa.me/916398506775" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp +91 6398506775" title="Chat on WhatsApp: +91 6398506775">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="#ffffff" aria-hidden="true">
+      <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.25.59 4.45 1.71 6.39L3.1 28.8l6.58-1.73a12.75 12.75 0 0 0 6.33 1.68c7.07 0 12.8-5.73 12.8-12.8S23.08 3.2 16.01 3.2zm7.46 18.08c-.31.88-1.82 1.68-2.51 1.78-.64.1-1.45.14-2.34-.14-.54-.17-1.23-.4-2.11-.78-3.71-1.6-6.13-5.34-6.32-5.59-.18-.25-1.51-2.01-1.51-3.83 0-1.82.95-2.72 1.29-3.09.34-.37.74-.46.99-.46.25 0 .49 0 .71.01.23.01.53-.09.83.63.31.74 1.05 2.56 1.14 2.75.09.19.15.41.03.66-.12.25-.18.41-.37.63-.19.22-.39.49-.56.66-.18.18-.38.38-.16.75.22.37.98 1.61 2.1 2.61 1.44 1.29 2.66 1.69 3.03 1.88.37.19.59.16.8-.09.22-.25.92-1.08 1.17-1.45.25-.37.49-.31.83-.19.34.12 2.16 1.02 2.53 1.2.37.19.62.28.71.43.09.15.09.88-.22 1.76z" />
+    </svg>
+    <span class="wa-unread-dot">1</span>
+  </a>
+
+  <!-- Floating Scroll-to-Top Button (Bottom-Right) -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="side-panel-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="side-panel" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="side-panel-header">
+      <h3>Shopping Cart (<span id="cartDrawerCount">0</span>)</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="shipping-progress-box" id="shippingProgressBox">
+      <p id="shippingProgressText">Add ₹750.00 more for FREE shipping!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="side-panel-body" id="cartItemsContainer"></div>
+    <div class="side-panel-footer" id="cartFooter">
+      <form class="coupon-form" id="couponForm">
+        <input type="text" id="couponInput" placeholder="Promo code (try LEGAL10)" aria-label="Coupon code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <p class="coupon-msg" id="couponMsg" hidden></p>
+      <div class="cart-totals">
+        <div class="total-row"><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+        <div class="total-row discount-row" id="cartDiscountRow" hidden><span>Discount (LEGAL10)</span><strong id="cartDiscountVal">-₹0.00</strong></div>
+        <div class="total-row"><span>Shipping</span><strong id="cartShippingVal">Calculated</strong></div>
+        <div class="total-row grand-total"><span>Total</span><strong id="cartGrandTotal">₹0.00</strong></div>
+      </div>
+      <button type="button" class="btn btn-whatsapp btn-block" id="proceedCheckoutBtn">Proceed to Payment via WhatsApp ↗</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Slide-Over Drawer -->
+  <div class="side-panel-backdrop" id="wishlistBackdrop" hidden></div>
+  <aside class="side-panel" id="wishlistDrawer" aria-label="Wishlist" aria-hidden="true">
+    <div class="side-panel-header">
+      <h3>My Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      <button type="button" class="icon-btn" id="closeWishlistBtn" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="side-panel-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Book Product Detail Modal (Inspired by MyLawBooks.in/product/...) -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close product details">✕</button>
+      <div class="product-modal-grid" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Legal Rights Brief Modal -->
+  <div class="modal-backdrop" id="rightsModalBackdrop" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+      <button type="button" class="modal-close" id="closeRightsModal" aria-label="Close legal rights brief">✕</button>
+      <div id="rightsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">✕</button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-backdrop" id="trackModalBackdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+      <button type="button" class="modal-close" id="closeTrackModal" aria-label="Close order tracker">✕</button>
+      <div class="track-modal-content">
+        <h3 id="trTitle">Track Your Order</h3>
+        <p class="modal-subtitle">Enter your Order ID (try sample <code>LR-2026-1042</code> or any order placed in this session).</p>
+        <form id="trackOrderForm" class="track-form">
+          <input type="text" id="trackOrderInput" placeholder="e.g. LR-2026-1042" required />
+          <button type="submit" class="btn btn-primary">Track</button>
+        </form>
+        <div id="trackOrderResult" class="track-result" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
